@@ -1,7 +1,7 @@
 {
-  "version": "0.19.123",
-  "url": "https://github.com/Lyomix/LYONIX-updates/releases/download/v0.19.123/LYONIX-v0.19.123.zip",
-  "sha256": "597d6528397b5d526350dd5208a1675b59bdca2f3ed49cb7f3c6147d3cfc62dd",
-  "size": 119287309,
-  "notes": "Nieuwe gesloten LYONIX Windows-release v0.19.123."
+  "version": "0.19.125",
+  "url": "https://github.com/Lyomix/LYONIX-updates/releases/download/v0.19.125/LYONIX-v0.19.125.zip",
+  "sha256": "351633508fb1947e0d0593f7dfbc3f52ab2575ff427ead5e06f8df92353b60b7",
+  "size": 119289731,
+  "notes": "Nieuwe gesloten LYONIX Windows-release v0.19.125."
 }

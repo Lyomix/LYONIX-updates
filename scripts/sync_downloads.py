@@ -89,7 +89,9 @@ def sync(platform):
         if not existing:
             gh("release", "create", alias, "--repo", REPO, "--draft", "--prerelease", "--latest=false", "--title", f"LYONIX {platform} — latest download", "--notes", notes)
         gh("release", "upload", alias, str(path), "--repo", REPO, "--clobber")
-        uploaded = asset(api(f"releases/tags/{alias}"), name)
+        drafts = json.loads(gh("api", "--paginate", "--slurp", f"repos/{REPO}/releases?per_page=100"))
+        target = next(r for page in drafts for r in page if r["tag_name"] == alias)
+        uploaded = asset(api(f"releases/{target['id']}"), name)
         if uploaded.get("digest") != digest or uploaded["size"] != source["size"]:
             raise ValueError("Alias upload verification failed")
         gh("release", "edit", alias, "--repo", REPO, "--draft=false", "--prerelease", "--latest=false", "--notes", notes)

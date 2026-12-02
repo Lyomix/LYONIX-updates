@@ -1,0 +1,32 @@
+name: Update fixed Windows and Mac download links
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'update*.json'
+      - 'scripts/sync_downloads.py'
+      - '.github/workflows/sync-downloads.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fixed-download-links
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+      - name: Verify and publish platform download aliases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/sync_downloads.py
